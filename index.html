@@ -97,7 +97,7 @@ if(page==='dashboard'){const {data:metrics,error:metricsError}=await sb.rpc('get
  if(pe||ke||se)throw pe||ke||se;
  const priceRows=prices||[];
  c.innerHTML=head('Paramètres & tarifs','Gestion des prix de détail, de gros et historique')+
- '<div class="card"><h3>Règle de prix de gros</h3><p>Les tarifs validés sont utilisés automatiquement lors de la vente. La remise de gros est définie dans les paramètres de l’organisation.</p><span class="status">${priceRows.length} tarifs validés</span></div>'+
+ '<div class="card"><h3>Règle de prix de gros</h3><p>Les tarifs validés sont utilisés automatiquement lors de la vente. La remise de gros est définie dans les paramètres de l’organisation.</p><span class="status">'+priceRows.length+' tarifs validés</span></div>'+
  '<div class="card" style="margin-top:12px"><h3>Modifier un tarif</h3><form id="priceEdit" class="formbox"><div class="formgrid">'+
  select('Produit','product_id',products.filter(x=>x.active&&pkgs.some(k=>k.product_id===x.id)).map(x=>({value:x.id,label:x.name})))+
  '<div class="field"><label>Conditionnement</label><select name="packaging_id" id="editPackaging" required></select></div>'+
