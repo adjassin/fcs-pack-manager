@@ -1,0 +1,58 @@
+name: Validate frontend
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main, fix/production-hardening-v4]
+
+jobs:
+  html-and-js:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - name: Check inline JavaScript syntax
+        run: |
+          python - <<'PY'
+          from html.parser import HTMLParser
+          from pathlib import Path
+          import subprocess, tempfile
+          class Scripts(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.inside = False
+                  self.external = False
+                  self.parts = []
+                  self.current = []
+              def handle_starttag(self, tag, attrs):
+                  if tag.lower() == "script":
+                      self.inside = True
+                      self.external = any(k.lower() == "src" for k, _ in attrs)
+                      self.current = []
+              def handle_data(self, data):
+                  if self.inside and not self.external:
+                      self.current.append(data)
+              def handle_endtag(self, tag):
+                  if tag.lower() == "script" and self.inside:
+                      if not self.external and "".join(self.current).strip():
+                          self.parts.append("".join(self.current))
+                      self.inside = False
+                      self.external = False
+          html = Path("index.html").read_text(encoding="utf-8")
+          parser = Scripts()
+          parser.feed(html)
+          if not parser.parts:
+              raise SystemExit("No inline JavaScript blocks found")
+          with tempfile.TemporaryDirectory() as directory:
+              for index, script in enumerate(parser.parts):
+                  path = Path(directory) / f"inline-{index}.js"
+                  path.write_text(script, encoding="utf-8")
+                  subprocess.run(["node", "--check", str(path)], check=True)
+          print(f"Validated {len(parser.parts)} inline JavaScript blocks")
+          PY
