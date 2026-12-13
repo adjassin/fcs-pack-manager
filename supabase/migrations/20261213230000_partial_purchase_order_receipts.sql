@@ -73,7 +73,6 @@ declare
   v_received numeric := 0;
   v_remaining numeric := 0;
   v_purchase_id uuid;
-  v_receipt_number integer := 0;
 begin
   if auth.uid() is null then
     raise exception 'Authentification requise.';
@@ -97,8 +96,8 @@ begin
     raise exception 'Ce bon ne peut pas être réceptionné.';
   end if;
 
-  select coalesce(sum(r.received_quantity), 0), count(*)
-    into v_received, v_receipt_number
+  select coalesce(sum(r.received_quantity), 0)
+    into v_received
   from public.purchase_order_receipts r
   where r.organization_id = p_organization_id
     and r.purchase_order_id = p_order_id;
