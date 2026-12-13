@@ -223,7 +223,10 @@ const ROLE_EXPORTS={
  operateur_production:{pages:['production'],tables:['production_batches','production_lines','products'],label:'Production'},
  commercial:{pages:['sales'],tables:['sales','customer_payments','partners','products','product_packagings'],label:'Ventes'},
  comptable:{pages:['finance'],tables:['finance_entries','customer_payments','partners'],label:'Finance'},
- auditeur:{pages:['reports'],tables:['audit_logs','purchases','sales','stock_movements','production_batches','finance_entries'],label:'Audit et reporting'}
+ auditeur:{pages:['reports'],tables:['audit_logs','purchases','sales','stock_movements','production_batches','finance_entries'],label:'Audit et reporting'},
+ responsable_qualite:{pages:['products'],tables:['products'],label:'Catalogue qualité'},
+ responsable_logistique:{pages:['products'],tables:['products'],label:'Référentiel logistique'},
+ operateur:{pages:['products'],tables:['products'],label:'Catalogue produits'}
 };
 async function exportRoleWorkbook(trigger){
  if(!session||!member){alert('Connexion requise.');return}
