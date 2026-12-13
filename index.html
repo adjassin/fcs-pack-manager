@@ -88,6 +88,6 @@ if(page==='dashboard'){let [purch,sales,fin,moves]=await Promise.all([sb.from('p
  ep.onchange=editPackOptions;ek.onchange=fillEditAmount;et.onchange=fillEditAmount;editPackOptions();
  ef.onsubmit=async e=>{e.preventDefault();try{const fd=new FormData(ef);const {error}=await sb.rpc('save_product_price',{p_organization_id:ORG,p_product_id:fd.get('product_id'),p_packaging_id:fd.get('packaging_id'),p_price_type:fd.get('price_type'),p_amount:Number(fd.get('amount')),p_reason:fd.get('reason')||null});if(error)throw error;alert('Tarif mis à jour. L’ancien tarif est archivé et conservé dans l’historique.');render()}catch(x){alert(friendlyError(x))}};
 }
-}catch(e){c.innerHTML=`<div class="card"><h2>Impossible de charger ce module</h2><p>${esc(e.message||e)}</p><button class="btn light" onclick="location.reload()">Réessayer</button></div>`}}
+}catch(e){c.textContent='Impossible de charger ce module : '+(e.message||e)}}
 document.querySelectorAll('.nav').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.nav').forEach(x=>x.classList.remove('active'));b.classList.add('active');page=b.dataset.page;render()}));
 </script></body></html>
