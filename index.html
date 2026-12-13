@@ -43,7 +43,8 @@ if(page==='dashboard'){const {data:metrics,error:metricsError}=await sb.rpc('get
   sb.from('customer_payments').select('*').eq('organization_id',ORG).order('paid_at',{ascending:false})
  ]);
  if(salesErr||packErr||priceErr||paymentErr)throw salesErr||packErr||priceErr||paymentErr;
- window.__fcsSales=salesRows||[];window.__fcsPartners=partners;window.__fcsProducts=products;window.__fcsPackagings=packRows;window.__fcsCustomerPayments=paymentRows||[];\n const paidBySale=new Map();(paymentRows||[]).forEach(p=>paidBySale.set(p.sale_id,(paidBySale.get(p.sale_id)||0)+Number(p.amount)));
+ window.__fcsSales=salesRows||[];window.__fcsPartners=partners;window.__fcsProducts=products;window.__fcsPackagings=packRows;window.__fcsCustomerPayments=paymentRows||[];
+ const paidBySale=new Map();(paymentRows||[]).forEach(p=>paidBySale.set(p.sale_id,(paidBySale.get(p.sale_id)||0)+Number(p.amount)));
  const saleProducts=products.filter(x=>x.active&&packRows.some(k=>k.product_id===x.id));
  const priceFor=(pid,kid,kind)=>priceRows.find(x=>x.product_id===pid&&x.packaging_id===kid&&x.price_type===kind);
  const productOptions=saleProducts.map(x=>({value:x.id,label:x.name}));
