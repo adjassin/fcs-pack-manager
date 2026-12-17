@@ -65,6 +65,83 @@ input,select,textarea{max-width:100%;min-width:0}
 @media(max-width:600px){.topright{width:auto;flex:1 1 100%}.nav-toggle{width:100%;order:2}.topright{order:3}.brand{order:1}}
 
 .password-wrap{position:relative;display:flex;align-items:center}.password-wrap input{width:100%;padding-right:88px}.password-toggle{position:absolute;right:7px;top:50%;transform:translateY(-50%);min-height:32px;padding:5px 9px;border:1px solid var(--line);border-radius:7px;background:#fff;color:var(--green);font-size:12px;font-weight:700}.role-select{min-width:190px;min-height:38px;padding:7px;border:1px solid var(--line);border-radius:8px;background:#fff}
+
+/* FCS Pack Manager V5.5 — modernisation visuelle globale */
+:root{
+ --green:#145b37;--green2:#1f8050;--bg:#f2f6f3;--ink:#172b22;--muted:#718078;
+ --line:#e1e9e3;--white:#fff;--gold:#e4a62d;--red:#b23d3d;
+ --surface:#ffffff;--surface-soft:#f7faf8;--shadow:0 12px 34px rgba(20,62,39,.075);
+}
+body{background:radial-gradient(ellipse at 12% 0%,#e7f2ea 0,transparent 34%),var(--bg);color:var(--ink);font-family:Inter,"Segoe UI",system-ui,Arial,sans-serif}
+.top{height:76px;padding:0 30px;background:linear-gradient(115deg,#103c29 0%,#145b37 55%,#1f8050 100%);box-shadow:0 5px 22px rgba(10,44,27,.16);border-bottom:3px solid var(--gold)}
+.logo{width:76px;height:53px;flex-basis:76px;filter:drop-shadow(0 2px 2px rgba(0,0,0,.12))}
+.brand{gap:13px}.brand b{font-size:17px;letter-spacing:.25px;color:#fff}.brand small{font-size:11px;letter-spacing:.25px;color:#d7eadc}
+.topright .pill{border-color:#ffffff40;background:#ffffff12;padding:7px 12px}
+.layout{grid-template-columns:252px minmax(0,1fr);min-height:calc(100vh - 76px)}
+aside{top:76px;height:calc(100vh - 76px);padding:22px 14px;background:rgba(255,255,255,.94);border-right:1px solid #dce7df;box-shadow:5px 0 24px rgba(20,62,39,.025)}
+.navtitle{padding:12px 12px 9px;color:#87958c;font-size:10px;letter-spacing:1.35px}
+.nav{position:relative;gap:12px;min-height:43px;padding:11px 13px;border-radius:11px;color:#52645a;font-size:12px;font-weight:600;transition:background .18s ease,color .18s ease,transform .18s ease}
+.nav span:first-child{width:22px;font-size:16px}
+.nav:hover{background:#f0f6f1;color:var(--green);transform:translateX(2px)}
+.nav.active{background:linear-gradient(100deg,#e5f2e9,#f2f8f3);color:#145b37;font-weight:800;box-shadow:inset 3px 0 0 var(--gold)}
+main{max-width:1600px;padding:30px 34px 42px}
+.heading{margin-bottom:23px;align-items:center}
+.heading h1{font-size:27px;line-height:1.2;letter-spacing:-.55px;color:#173b29}
+.sub{font-size:12px;color:#78877e;margin-top:6px}
+.btn{border-radius:10px;padding:10px 15px;box-shadow:0 3px 8px rgba(20,91,55,.10);transition:transform .16s ease,box-shadow .16s ease}
+.btn:hover{transform:translateY(-1px);box-shadow:0 6px 14px rgba(20,91,55,.15)}
+.btn.light{background:#fff;border-color:#dce8df;color:#235c3c}
+.cards{gap:15px}
+.card{position:relative;background:var(--surface);border:1px solid #e3ebe5;border-radius:16px;padding:19px;box-shadow:var(--shadow);transition:transform .18s ease,box-shadow .18s ease}
+.card:hover{transform:translateY(-2px);box-shadow:0 16px 36px rgba(20,62,39,.10)}
+.metric{min-height:126px;overflow:hidden;border-top:3px solid #2b8050;padding:18px 19px}
+.metric:after{content:"";position:absolute;width:86px;height:86px;border-radius:50%;right:-28px;bottom:-35px;background:rgba(31,128,80,.055)}
+.metric small{display:block;font-size:11px;font-weight:700;letter-spacing:.35px;text-transform:uppercase;color:#738279}
+.metric strong{position:relative;z-index:1;font-size:clamp(21px,2vw,29px);letter-spacing:-.65px;color:#183c2a;margin:12px 0 4px}
+.metric em{position:relative;z-index:1;font-size:10px;color:#25804c;font-weight:700}
+.cards .metric:nth-child(4n+2){border-top-color:#d5a02c}
+.cards .metric:nth-child(4n+3){border-top-color:#367da0}
+.cards .metric:nth-child(4n){border-top-color:#84968b}
+.grid2{gap:17px;margin-top:18px}
+.grid2>.card{padding:21px}
+.card h3{font-size:14px;font-weight:800;letter-spacing:.1px;color:#254b35;margin-bottom:15px}
+.tablebox{border:1px solid #e2ebe4;border-radius:13px;box-shadow:0 5px 18px rgba(20,62,39,.035)}
+table{border-collapse:separate;border-spacing:0}
+th{background:#f1f6f2;color:#63766a;font-size:10px;font-weight:800;letter-spacing:.7px;padding:12px}
+td{padding:12px 11px;color:#31463a;border-bottom:1px solid #edf1ee}
+tbody tr:hover td{background:#f8fbf9}
+tr:last-child td{border-bottom:0}
+.formbox{background:#f7faf8;border:1px solid #e1eae3;border-radius:14px;padding:18px}
+.field label{font-size:11px;font-weight:750;color:#52665a;margin-bottom:6px}
+.field input,.field select,.field textarea,.toolbar input,.role-select{border:1px solid #d9e4dc;border-radius:9px;background:#fff;padding:10px 12px;outline:none;transition:border .15s,box-shadow .15s}
+.field input:focus,.field select:focus,.field textarea:focus,.toolbar input:focus{border-color:#4b9b6b;box-shadow:0 0 0 3px rgba(43,128,80,.10)}
+.notice{border:1px solid #dcebe0;border-left:4px solid #2c8752;border-radius:10px;background:#f4faf5;padding:12px 14px;color:#486453}
+.status{border-radius:30px;padding:5px 9px;font-size:10px;font-weight:800}
+.foot{background:#fff;border-top:1px solid #e3ebe5;color:#849188;padding:18px}
+.empty{border:1px dashed #d4e1d7;background:#fff;border-radius:14px;padding:22px;color:#738279}
+.authwrap{background:radial-gradient(circle at 15% 15%,#dceee1,transparent 36%),linear-gradient(135deg,#f2f7f3,#e8f0ea)}
+.authcard{border:1px solid #e0e9e2;box-shadow:0 24px 70px rgba(17,66,39,.12);border-radius:20px}
+@media(max-width:900px){
+ .top{height:auto;min-height:70px;padding:10px 16px}
+ .layout{min-height:calc(100vh - 70px)}
+ aside{top:0}
+ main{padding:20px}
+ .cards{gap:12px}
+}
+@media(max-width:600px){
+ .top{padding:10px 12px;border-bottom-width:2px}
+ .logo{width:58px;height:42px;flex-basis:58px}
+ .brand b{font-size:14px}
+ main{padding:14px 12px 25px}
+ .heading h1{font-size:22px}
+ .cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .metric{min-height:112px;padding:13px}
+ .metric strong{font-size:20px;overflow-wrap:anywhere}
+ .metric small{font-size:9px;line-height:1.35}
+ .grid2>.card{padding:14px}
+ .card{border-radius:13px}
+}
+@media(max-width:390px){.cards{grid-template-columns:1fr}.metric{min-height:100px}}
 </style></head><body><header class="top"><div class="brand"><svg class="logo" viewBox="0 0 160 109" role="img" aria-label="Logo FCS Pack Services" xmlns="http://www.w3.org/2000/svg"><text x="2" y="65" font-family="Arial,sans-serif" font-size="66" font-weight="900" font-style="italic" fill="#f58220">F</text><text x="43" y="65" font-family="Arial,sans-serif" font-size="75" font-weight="900" fill="#0754a4">C</text><text x="99" y="65" font-family="Arial,sans-serif" font-size="66" font-weight="900" font-style="italic" fill="#f58220">S</text><circle cx="79" cy="39" r="18" fill="#ffd42a" stroke="#0754a4" stroke-width="2.5"/><path d="M79 53V30m0 9c-8-2-10-7-10-10 7 1 10 5 10 10m0 4c8-2 10-7 10-10-7 1-10 5-10 10m-1 10c-7-5-9-10-8-14 7 3 9 8 8 14m2-1c6-5 8-10 7-14-6 3-8 8-7 14" fill="none" stroke="#174f31" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><text x="27" y="101" font-family="Arial,sans-serif" font-size="25" letter-spacing="10" fill="#0754a4">pack</text></svg><div><b>FCS Pack Manager</b><small>Gestion intégrée agroalimentaire · V5.5</small></div></div><button class="btn light nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav">☰ Rubriques</button><div class="topright"><span class="pill">FCS PACK SERVICES</span><span class="pill" id="userpill">Connexion requise</span><button class="btn light hidden" id="global-export" type="button">⇩ Export Excel</button><button class="btn light hidden" id="logout">Déconnexion</button></div></header>
 <section id="authview" class="authwrap"><div class="authcard"><h1>Accéder à FCS Pack Manager</h1><p>Connectez-vous avec votre compte professionnel. Les données sont protégées par les règles d'accès Supabase.</p><div class="field"><label>Adresse e-mail</label><input id="email" type="email" autocomplete="username" placeholder="nom@entreprise.com"></div><div class="field"><label>Mot de passe</label><input id="password" type="password" autocomplete="current-password" placeholder="Votre mot de passe"></div><button class="btn" id="login">Se connecter</button><button class="btn light" id="forgot" style="width:100%;margin-top:8px">Mot de passe oublié ?</button><div id="recoverybox" class="hidden" style="margin-top:14px"><h3>Définir un nouveau mot de passe</h3><div class="field"><label>Nouveau mot de passe</label><input id="newpassword" type="password" autocomplete="new-password" minlength="8" placeholder="8 caractères minimum"></div><div class="field"><label>Confirmer le nouveau mot de passe</label><input id="confirmnewpassword" type="password" autocomplete="new-password" minlength="8" placeholder="Confirmez le mot de passe"></div><button class="btn" id="savepassword" type="button">Enregistrer le nouveau mot de passe</button></div><div id="authmsg" class="notice hidden"></div></div></section>
 <div id="appview" class="layout hidden"><aside id="main-nav"><div class="navtitle">ESPACE DE GESTION</div><button class="nav active" data-page="dashboard"><span>▦</span>Tableau de bord</button><button class="nav" data-page="products"><span>🌱</span>Catalogue produits</button><button class="nav" data-page="partners"><span>♙</span>Fournisseurs & clients</button><button class="nav" data-page="purchases"><span>🧺</span>Approvisionnements</button><button class="nav" data-page="stock"><span>⚖</span>Stocks & mouvements</button><button class="nav" data-page="production"><span>⚙</span>Transformation</button><button class="nav" data-page="sales"><span>🛒</span>Ventes</button><button class="nav" data-page="finance"><span>▤</span>Finance & trésorerie</button><button class="nav" data-page="team"><span>♧</span>Utilisateurs & rôles</button><button class="nav" data-page="reports"><span>▥</span>Reporting</button><button class="nav" data-page="settings"><span>⚙</span>Paramètres</button></aside><main id="content"><div class="empty">Chargement de votre espace…</div></main></div><footer class="foot">FCS Pack Services · FCS Pack Manager V5.5 · Application connectée à Supabase</footer>
