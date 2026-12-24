@@ -1,0 +1,21 @@
+{
+  "id": "./",
+  "name": "FCS Pack Manager",
+  "short_name": "FCS Pack",
+  "description": "Gestion intégrée de FCS Pack Services : stocks, achats, ventes et finances.",
+  "lang": "fr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f3f7f4",
+  "theme_color": "#102b55",
+  "icons": [
+    {
+      "src": "./icons/fcs-pack-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
